@@ -5,17 +5,17 @@
 sidebar:
     position: right # position of the sidebar : left or right
     about: False # set to False or comment line if you want to remove the "how to use?" in the sidebar
-    education: False # set to False if you want education in main section instead of in sidebar
+    education: True # set to False if you want education in main section instead of in sidebar
 
     # Profile information
     name: Hyeonwoo Koo
-    tagline: Android Software Engineer
+    tagline: Software Engineer | Efficient Inference & Quantization
     avatar: profile.jpg  #place a 100x100 picture inside /assets/images/ folder and provide the name of the file below
 
     # Sidebar links
     email: gusdn1397@gmail.com
     phone: 
-    timezone:
+    timezone: KST (Seoul, South Korea)
     citizenship:
     website: 9hyeonwoo.github.io
     linkedin: hyeonwookoo
@@ -30,14 +30,14 @@ sidebar:
     goodreads: # Number-Username, e.g. 123456-alandoe
     pdf: 
 
-    # languages:
-    #   title: Languages
-    #   info:
-    #     - idiom: English
-    #       level: Native
+    languages:
+      title: Languages
+      info:
+        - idiom: Korean
+          level: Native
 
-    #     - idiom: French
-    #       level: Professional
+        - idiom: English
+          level: Professional
 
     #     - idiom: Spanish
     #       level: Professional
@@ -57,24 +57,20 @@ sidebar:
 career-profile:
     title: Career Profile
     summary: |
-      I am a software engineer passionate about applying AI technology to real-world products and optimizing performance within limited resources.  
-      Currently, I work as an Android Software Engineer at Hyperconnect.  
-      I hold a B.S. in Computer Science and Engineering from Seoul National University.  
-      I continuously study On-Device AI and Optimization to synergize with my Android expertise.  
-      My career goal is to become a Machine Learning Software Engineer, starting with a focus on On-Device AI.  
-      I am proficient in Java, Kotlin and Android development. Additionally, I have sufficient knowledge of Spring, C/C++, OpenCL, Python, PyTorch, and JavaScript to solve engineering problems. I am confident in my ability to absorb and apply any useful technology.
-    # I am a software engineer interested in applying AI techonology to real-world products.  optimizing to maximize performance within limited resources.  
-    # Now, I am working as Android Software Engineer at Hyperconnect.  
-    # I got a B.S. in Computer Science and Engineering from Seoul National University.  
-    # I keep studying on the On-Device AI and Optimization to make leverage with the Android career. I hope to make my career toward Machine Learning Software Engineer with On-Device AI as a starting point.  
-    # I enjoy developing useful service and applying state of the art knowledge to real world.  
-    # I can handle Java, Kotlin, Android, Spring, C/C++, OpenCL, Python, PyTorch and JS. I am confident in my ability to absorb and apply anything useful. 
+      Software Engineer on the Quantization SW team, specializing in LLM onboarding and efficient inference powered by speculative decoding.  
+      Built a career around hardware-aware inference and quantization, driven to push extreme efficiency under tight resource constraints.
+    # I am a software engineer passionate about applying AI technology to real-world products and optimizing performance within limited resources.  
+    # Currently, I work as an Android Software Engineer at Hyperconnect.  
+    # I hold a B.S. in Computer Science and Engineering from Seoul National University.  
+    # I continuously study On-Device AI and Optimization to synergize with my Android expertise.  
+    # My career goal is to become a Machine Learning Software Engineer, starting with a focus on On-Device AI.  
+    # I am proficient in Java, Kotlin and Android development. Additionally, I have sufficient knowledge of Spring, C/C++, OpenCL, Python, PyTorch, and JavaScript to solve engineering problems. I am confident in my ability to absorb and apply any useful technology.
 education:
     title: Education
     info:
       - degree: B.S. in Computer Science and Engineering
         university: Seoul National University
-        time: Mar 2016 - Fed 2024
+        time: Mar 2016 - Feb 2024
         # details: |
         #   Describe your study here lorem ipsum dolor sit amet, consectetuer
         #   adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum
@@ -87,56 +83,84 @@ education:
 experiences:
     title: Experiences
     info:
-      - role: Android Developer
-        time: Sep 2019 - Present (On Leave of Absence from Aug 2022 to Fed 2024)
+      - role: Senior Engineer
+        time: Dec 2024 - Present (2 yrs)
+        company: AI Research, Qualcomm
+        details: |
+          Onboarded state-of-the-art LLM, VLM, MoE, and Omni-modal architectures onto on-device NPU targets through model quantization, static graph adaptation, and cross-team backend integration.  
+          - **Multi-Modal & MoE Model Onboarding:** Led NPU onboarding and end-to-end static graph adaptation for Qwen3-Omni, Qwen3-VL, Qwen3-MoE, and GPT-OSS.  
+          - **Graph Optimization:** Redesigned IR graphs with HW-aware operator substitutions driven by on-device latency and accuracy, and engineered padding-efficient static graph layouts for NPU execution.
+          - **Quantization:** Integrated Hadamard rotation into the SW stack to improve activation quantization, audited IR graphs for unintended type casts to validate 8-bit activation parity, and implemented lower-bound clamping on masked attention (-inf) to prevent quantization errors.  
+          - **Speculative Decoding:** Onboarded an EAGLE-based Qualcomm solution and DFlash, structuring draft tokens generation, candidate selection, and verification workflows along with long-context sliding window attention support.
+          - **E2E Pipeline Delivery:** Built and validated an end-to-end onboarding pipeline from PyTorch to IR graphs, establishing an IR-based PyTorch off-target evaluation workflow prior to downstream delivery.
+      - role: Android Developer / ML Software Engineer
+        time: Sep 2019 - Nov 2024 (5 yrs 2 mos)
         company: Hyperconnect
         details: |
-          Developed Android application of Azar which is live video chat service based on WebRTC.  
-          Worked with the Azar team until Mar 2021.  
-          From Mar 2021, Transfer to the Video Platform as a Service(VPaaS) team developing Live Streaming Android SDK starting from alone.  
-          Built Live Streaming SDK structure from base.  
-          Expanded the team from three to around twenty members with good work culture.  
-            - **Azar** : Live video chat application using WebRTC.  
-              It has short of memory and resource problem causing crashes in the application.  
-              I optimized memory-related problems like memory leak and management of threads incurred by live video chat.  
-              I also developed new features like social network feature based on user preference.  
-            - **Live Streaming SDK** : B2B Live Streaming Platform SDK.   
-              It provides UI and Live Streaming functions like donation, chat, multiple guests streaming, etc.  
-              I built the Android SDK from base by alone.  
-              Main concerns was to support many devices as possible with stability.  
-              Optimized the memory usage and the logic for lower latency.  
-              I modulized the components to build various combinations by the customer.  
-              Mainly handled video and audio for the live streaming features.  
+          Developed WebRTC-based live video applications and a B2B streaming SDK, later transitioning to ML data integrity engineering.  
+            - **Moderation — ML Software Engineer (Aug 2024 - Nov 2024):** Identified and resolved cross-platform (iOS/Android) data collection discrepancies to improve data integrity, drawing on prior Azar and SDK core logic expertise.  
+            - **VPaaS — Live Streaming SDK (Mar 2021 - Aug 2024):** Built the B2B Live Streaming Android SDK from scratch, modularized video/audio components, shipped it to the company's live streaming app with core features.
+            - **Azar — WebRTC Video Chat (Sep 2019 - Mar 2021):** Shipped commercial features while proactively investigating and resolving production crashes caused by memory leaks and thread contention.
+
+        # Developed Android application of Azar which is live video chat service based on WebRTC.  
+        # Worked with the Azar team until Mar 2021.  
+        # From Mar 2021, Transfer to the Video Platform as a Service(VPaaS) team developing Live Streaming Android SDK starting from alone.  
+        # Built Live Streaming SDK structure from base.  
+        # Expanded the team from three to around twenty members with good work culture.  
+        #   - **Azar** : Live video chat application using WebRTC.  
+        #     It has short of memory and resource problem causing crashes in the application.  
+        #     I optimized memory-related problems like memory leak and management of threads incurred by live video chat.  
+        #     I also developed new features like social network feature based on user preference.  
+        #   - **Live Streaming SDK** : B2B Live Streaming Platform SDK.   
+        #     It provides UI and Live Streaming functions like donation, chat, multiple guests streaming, etc.  
+        #     I built the Android SDK from base by alone.  
+        #     Main concerns was to support many devices as possible with stability.  
+        #     Optimized the memory usage and the logic for lower latency.  
+        #     I modulized the components to build various combinations by the customer.  
+        #     Mainly handled video and audio for the live streaming features.  
       - role: Android Developer
-        time: Nov 2018 - Sep 2019
+        time: Nov 2018 - Sep 2019 (10 mos)
         company: MVL
         details: |
-          Developed Android application of TADA service. TADA is ride-hailing service served on the South-East Asia like Singapore, Vietnam and Cambodia.  
-          Handled mainly real-time location tracking features and collecting data from sensors.
+          Developed an Android ride-hailing service serving Southeast Asia, focusing on UX improvements, commercial features, real-time location tracking, and sensor data collection.
+
+        # Developed Android application of TADA service. TADA is ride-hailing service served on the South-East Asia like Singapore, Vietnam and Cambodia.  
+        # Handled mainly real-time location tracking features and collecting data from sensors.
 
 projects:
     title: Projects
     intro: >
       Interested with On-Device AI and Optimization of ML. Enjoyed making convient service on the limited resources. 
     assignments:
-      - title: The Optimization of Stable Diffusion based on the Mobile
+      - title: Mobile Stable Diffusion Kernel Optimization (OpenCL)
+        time: Nov 2023 - July 2024
         link: "assets/res/Optimization_Stable_Diffusion_Mobile.pdf"
-        tagline: Porting Stable Diffusion V2.1 written with PyTorch to OpenCL with Android NDK C++ from bottom.   
-          Applied optimizations tailored to the mobile SoC environment.  
-          Target device was Samsung Galaxy S21 Exynos 2100 with Mali-G78 M14.  
-          The original FP32 model size was approximately 5.2 GB without quantization.  
-          Solved memory issues related to the U-Net’s residual mapping.  
-          Optimized inference through vectorization, tiling, reduction, register utilization, and im2win 2D convolution.
-          Reduced Text Encoder latency from approximately 2.6 seconds (PyTorch Lite) to about 0.9 seconds (OpenCL).
-          Continuously optimizing inference performance to surpass PyTorch Lite, aiming to achieve efficient mobile stable diffusion.
+        tagline: |
+          Ported PyTorch Stable Diffusion v2.1 to OpenCL in Android NDK C++ from scratch for Exynos 2100 (Mali-G78 MP14).  
+          Optimized GPU kernel through vectorization, tiling, reduce, register utilization, and im2win 2D convolution.  
+          Cut Text Encoder latency from ~2.6s (PyTorch Lite) to ~0.9s (OpenCL).  
           <a href="https://github.com/9Hyeonwoo/mobile-stable-diffusion" target="_blank">github repository</a>
 
+        # Porting Stable Diffusion V2.1 written with PyTorch to OpenCL with Android NDK C++ from bottom.   
+        # Applied optimizations tailored to the mobile SoC environment.  
+        # Target device was Samsung Galaxy S21 Exynos 2100 with Mali-G78 M14.  
+        # The original FP32 model size was approximately 5.2 GB without quantization.  
+        # Solved memory issues related to the U-Net’s residual mapping.  
+        # Optimized inference through vectorization, tiling, reduction, register utilization, and im2win 2D convolution.
+        # Reduced Text Encoder latency from approximately 2.6 seconds (PyTorch Lite) to about 0.9 seconds (OpenCL).
+        # Continuously optimizing inference performance to surpass PyTorch Lite, aiming to achieve efficient mobile stable diffusion.
+
       - title: TennisTime
+        time: Oct 2020 - Jan 2021
         link: "https://tennistime.me"
-        tagline: "Provided an easy and convenient way to check and make the reservations in my university.  
-        To run in free-tier instance with 1 GB DRAM memory, optimized resource usage.  
-        Based on Spring-Boot with Reactor and Mongo-DB.  
-        Having about 700 active users with about 10,000 visits per a month."
+        tagline: |
+          Built a university court-reservation platform using Spring WebFlux (Reactor) and MongoDB.  
+          Engineered memory-efficient execution to run reliably on a 1 GB RAM free-tier instance, serving ~700 active users and ~10,000 monthly visits. 
+        
+      # "Provided an easy and convenient way to check and make the reservations in my university.  
+      # To run in free-tier instance with 1 GB DRAM memory, optimized resource usage.  
+      # Based on Spring-Boot with Reactor and Mongo-DB.  
+      # Having about 700 active users with about 10,000 visits per a month."
 
 # skills:
 #     title: Skills &amp; Proficiency

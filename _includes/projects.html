@@ -19,16 +19,28 @@
   {% for project in projects.assignments %}
     <div class="item">
 
-      <span class="project-title">
+      <div class="upper-row">
+        <h3 class="project-title">
+          {% if project.link %}
+          <a href="{{ project.link }}" target="_blank">{{ project.title }}</a>
+          {% else %}
+          {{ project.title }}
+          {% endif %}
+        </h3>
+        {% if project.time %}
+        <div class="time">{{ project.time }}</div>
+        {% endif %}
+      </div>
+      <!-- <span class="project-title">
         {% if project.link %}
         <a href="{{ project.link }}" target="_blank">{{ project.title }}</a>
         {% else %}
         {{ project.title }}
         {% endif %}
-      </span>
+      </span> -->
 
       {% if project.tagline %}
-      - <span class="project-tagline">{{ project.tagline }}</span>
+      <div class="project-tagline">{{ project.tagline | markdownify }}</div>
       {% endif %}
 
     </div><!--//item-->
