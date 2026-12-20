@@ -9,17 +9,675 @@
 <html lang="en">
   <!--<![endif]-->
   {% include head.html %}
-  <style>
-    body {
-      padding: 0 !important;
-    }
-    .wrapper {
-      max-width: unset !important;
-    }
-  </style>
-  <body>
+  <body class="print-page">
+    <style>
+      body.print-page {
+        padding: 24px 16px !important;
+        margin: 0 !important;
+        background: #eef1f4;
+        color: #2f3742;
+        font-size: 9.5pt;
+        line-height: 1.45;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.print-page .wrapper {
+        display: block !important;
+        width: 100%;
+        max-width: 210mm !important;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding: 10mm 12mm;
+        background: #ffffff;
+        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+        box-sizing: border-box;
+      }
+
+      /* Top Header (replaces sidebar) */
+      body.print-page .print-header {
+        padding-bottom: 9px;
+        margin-bottom: 12px;
+        border-bottom: 2px solid #2e879c;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      body.print-page .print-header-main {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+      }
+
+      body.print-page .print-header-info {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      body.print-page .print-name {
+        margin: 0 0 2px;
+        font-size: 20pt;
+        font-weight: 800;
+        line-height: 1.12;
+        color: #1f2933;
+        letter-spacing: -0.02em;
+      }
+
+      body.print-page .print-tagline {
+        margin: 0 0 7px;
+        font-size: 9.8pt;
+        font-weight: 500;
+        line-height: 1.25;
+        color: #2e879c;
+      }
+
+      body.print-page .print-avatar {
+        width: 64px;
+        height: 64px;
+        flex: 0 0 64px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #e3ecef;
+      }
+
+      body.print-page .print-contact-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px 11px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 8.1pt;
+        line-height: 1.35;
+        color: #4b5563;
+      }
+
+      body.print-page .print-contact-list li {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+
+      body.print-page .print-contact-list i {
+        color: #2e879c;
+        font-size: 8pt;
+        width: 10px;
+        text-align: center;
+      }
+
+      body.print-page .print-contact-list a {
+        color: #374151;
+        text-decoration: none;
+      }
+
+      body.print-page .print-contact-list a:hover {
+        text-decoration: underline;
+        color: #2e879c;
+      }
+
+      /* Secondary header strip for Education / Languages / Interests */
+      body.print-page .print-header-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        margin-top: 8px;
+        padding-top: 7px;
+        border-top: 1px solid #e5e9ee;
+        font-size: 8.4pt;
+        line-height: 1.35;
+      }
+
+      body.print-page .print-meta-group {
+        flex: 1 1 200px;
+        min-width: 0;
+      }
+
+      body.print-page .print-meta-group.is-narrow {
+        flex: 0 1 auto;
+        min-width: 165px;
+      }
+
+      body.print-page .print-meta-title {
+        margin: 0 0 2px;
+        font-size: 7.2pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #2e879c;
+      }
+
+      body.print-page .print-edu-item {
+        margin-bottom: 3px;
+      }
+
+      body.print-page .print-edu-item:last-child {
+        margin-bottom: 0;
+      }
+
+      body.print-page .print-edu-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 6px;
+      }
+
+      body.print-page .print-edu-degree {
+        font-weight: 700;
+        color: #1f2933;
+      }
+
+      body.print-page .print-edu-sub {
+        color: #545e6c;
+      }
+
+      body.print-page .print-edu-time {
+        color: #6b7280;
+        font-size: 8pt;
+        white-space: nowrap;
+      }
+
+      body.print-page .print-inline-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 12px;
+        color: #374151;
+      }
+
+      body.print-page .print-inline-list .lang-desc {
+        color: #6b7280;
+      }
+
+      body.print-page .print-inline-list a {
+        color: #374151;
+        text-decoration: none;
+      }
+
+      /* Main Content */
+      body.print-page .main-wrapper {
+        width: 100%;
+        padding: 0 !important;
+        margin: 0;
+        background: #ffffff;
+      }
+
+      body.print-page .main-wrapper .section {
+        margin-bottom: 12px;
+      }
+
+      body.print-page .main-wrapper .section:last-child {
+        margin-bottom: 0;
+      }
+
+      body.print-page .main-wrapper .section-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 0 7px;
+        padding-bottom: 3px;
+        border-bottom: 1px solid #d5dfe5;
+        font-size: 9.8pt;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #236e80;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      body.print-page .main-wrapper .section-title .fa-stack {
+        width: auto;
+        height: auto;
+        line-height: 1;
+        font-size: 9.2pt;
+      }
+
+      body.print-page .main-wrapper .section-title .fa-stack .fa-circle {
+        display: none;
+      }
+
+      body.print-page .main-wrapper .section-title .fa-stack .fa-inverse {
+        position: static;
+        width: auto;
+        line-height: 1;
+        color: #2e879c !important;
+      }
+
+      body.print-page .main-wrapper p {
+        margin: 0 0 3px;
+        line-height: 1.38;
+        color: #374151;
+      }
+
+      body.print-page .main-wrapper p:last-child {
+        margin-bottom: 0;
+      }
+
+      body.print-page .main-wrapper .summary p {
+        font-size: 8.8pt;
+        line-height: 1.4;
+      }
+
+      body.print-page .main-wrapper .experiences-section .item,
+      body.print-page .main-wrapper .educations-section .item,
+      body.print-page .main-wrapper .projects-section .item,
+      body.print-page .main-wrapper .publications-section .item {
+        margin-bottom: 9px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      body.print-page .main-wrapper .experiences-section .item:last-child,
+      body.print-page .main-wrapper .educations-section .item:last-child,
+      body.print-page .main-wrapper .projects-section .item:last-child,
+      body.print-page .main-wrapper .publications-section .item:last-child {
+        margin-bottom: 0;
+      }
+
+      body.print-page .main-wrapper .upper-row,
+      body.print-page .main-wrapper .second-upper-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        position: static;
+        overflow: visible;
+        margin-bottom: 1px;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      body.print-page .main-wrapper .job-title,
+      body.print-page .main-wrapper .degree,
+      body.print-page .main-wrapper .cert-title,
+      body.print-page .main-wrapper .project-title,
+      body.print-page .main-wrapper .publication-title {
+        flex: 1 1 auto;
+        margin: 0;
+        font-size: 9.4pt;
+        font-weight: 700;
+        line-height: 1.28;
+        color: #1f2933;
+      }
+
+      body.print-page .main-wrapper .project-title a {
+        color: #236e80;
+        text-decoration: none;
+      }
+
+      body.print-page .main-wrapper .project-title a:hover {
+        text-decoration: underline;
+      }
+
+      body.print-page .main-wrapper .time,
+      body.print-page .main-wrapper .cert-url {
+        position: static !important;
+        float: none !important;
+        flex: 0 0 auto;
+        font-size: 8.2pt;
+        font-weight: 500;
+        color: #6b7280 !important;
+        white-space: nowrap;
+        text-align: right;
+      }
+
+      body.print-page .main-wrapper .company,
+      body.print-page .main-wrapper .university,
+      body.print-page .main-wrapper .cert-org {
+        margin: 0 0 3px;
+        font-size: 8.7pt;
+        font-weight: 600;
+        color: #2e879c;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      body.print-page .main-wrapper .details,
+      body.print-page .main-wrapper .project-tagline {
+        font-size: 8.6pt;
+        line-height: 1.38;
+        color: #374151;
+      }
+
+      body.print-page .main-wrapper .details ul,
+      body.print-page .main-wrapper .project-tagline ul {
+        margin: 3px 0 0;
+        padding-left: 15px;
+      }
+
+      body.print-page .main-wrapper .details li,
+      body.print-page .main-wrapper .project-tagline li {
+        margin-bottom: 2px;
+        line-height: 1.36;
+      }
+
+      body.print-page .main-wrapper .details li:last-child,
+      body.print-page .main-wrapper .project-tagline li:last-child {
+        margin-bottom: 0;
+      }
+
+      body.print-page .main-wrapper .details strong,
+      body.print-page .main-wrapper .project-tagline strong {
+        color: #1f2933;
+        font-weight: 700;
+      }
+
+      body.print-page .main-wrapper .projects-section .intro,
+      body.print-page .main-wrapper .publications-section .intro {
+        margin-bottom: 6px;
+        font-size: 8.5pt;
+        color: #545e6c;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      body.print-page .main-wrapper a {
+        color: #236e80;
+      }
+
+      body.print-page .skillset .level-title {
+        font-size: 9pt;
+        margin-bottom: 4px;
+      }
+
+      body.print-page .skillset .level-bar {
+        height: 8px;
+        background: #edf1f4;
+      }
+
+      body.print-page .skillset .level-bar-inner {
+        height: 8px;
+        background: #2e879c !important;
+      }
+
+      @media (max-width: 600px) {
+        body.print-page {
+          padding: 0 !important;
+          background: #ffffff;
+        }
+        body.print-page .wrapper {
+          padding: 20px 18px;
+          box-shadow: none;
+          min-height: auto;
+        }
+        body.print-page .print-header-main {
+          flex-direction: column-reverse;
+          align-items: flex-start;
+        }
+        body.print-page .main-wrapper .upper-row,
+        body.print-page .main-wrapper .second-upper-row {
+          flex-direction: column;
+          gap: 1px;
+        }
+        body.print-page .main-wrapper .time {
+          text-align: left;
+        }
+      }
+
+      @page {
+        size: A4;
+        margin: 9mm 12mm;
+      }
+
+      @media print {
+        body.print-page {
+          padding: 0 !important;
+          margin: 0 !important;
+          background: #ffffff !important;
+          font-size: 8.6pt !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        body.print-page .wrapper {
+          max-width: none !important;
+          width: 100% !important;
+          min-height: 0 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          box-shadow: none !important;
+          background: #ffffff !important;
+        }
+
+        /* Override Bootstrap 3 print defaults that hurt readability */
+        body.print-page a[href]:after,
+        body.print-page abbr[title]:after {
+          content: none !important;
+        }
+
+        body.print-page a,
+        body.print-page a:visited {
+          text-decoration: none !important;
+        }
+
+        body.print-page .main-wrapper .details a,
+        body.print-page .main-wrapper .project-tagline a {
+          color: #236e80 !important;
+          text-decoration: underline !important;
+        }
+
+        body.print-page .main-wrapper .project-title a {
+          color: #236e80 !important;
+        }
+
+        body.print-page .print-name {
+          color: #1f2933 !important;
+        }
+
+        body.print-page .print-tagline,
+        body.print-page .print-meta-title,
+        body.print-page .print-contact-list i,
+        body.print-page .print-contact-list i:before,
+        body.print-page .main-wrapper .company,
+        body.print-page .main-wrapper .university,
+        body.print-page .main-wrapper .cert-org {
+          color: #2e879c !important;
+        }
+
+        body.print-page .print-header {
+          border-bottom: 2px solid #2e879c !important;
+        }
+
+        body.print-page .print-header-meta {
+          border-top: 1px solid #e5e9ee !important;
+        }
+
+        body.print-page .main-wrapper .section-title {
+          color: #236e80 !important;
+          border-bottom: 1px solid #d5dfe5 !important;
+        }
+
+        body.print-page .main-wrapper .section-title .fa-stack .fa-inverse,
+        body.print-page .main-wrapper .section-title .fa-stack .fa-inverse:before {
+          color: #2e879c !important;
+        }
+
+        body.print-page .print-contact-list,
+        body.print-page .print-contact-list a,
+        body.print-page .print-edu-sub,
+        body.print-page .print-inline-list,
+        body.print-page .main-wrapper p,
+        body.print-page .main-wrapper .details,
+        body.print-page .main-wrapper .project-tagline {
+          color: #374151 !important;
+        }
+
+        body.print-page .print-edu-degree,
+        body.print-page .main-wrapper .job-title,
+        body.print-page .main-wrapper .degree,
+        body.print-page .main-wrapper .cert-title,
+        body.print-page .main-wrapper .publication-title,
+        body.print-page .main-wrapper .details strong,
+        body.print-page .main-wrapper .project-tagline strong {
+          color: #1f2933 !important;
+        }
+
+        body.print-page .print-edu-time,
+        body.print-page .print-inline-list .lang-desc,
+        body.print-page .main-wrapper .time,
+        body.print-page .main-wrapper .cert-url {
+          color: #6b7280 !important;
+        }
+
+        body.print-page img.print-avatar {
+          filter: none !important;
+          -webkit-filter: none !important;
+          border: 1.5px solid #d5dfe5 !important;
+        }
+
+        body.print-page .skillset .level-bar {
+          background: #edf1f4 !important;
+        }
+
+        body.print-page .skillset .level-bar-inner {
+          background: #2e879c !important;
+        }
+      }
+    </style>
+
+    {% assign sidebar = site.data.data.sidebar %}
+    {% assign education = site.data.data.education %}
     <div class="wrapper">
-      {% include sidebar.html %}
+      <header class="print-header">
+        <div class="print-header-main">
+          <div class="print-header-info">
+            {% if sidebar.name %}
+            <h1 class="print-name">{{ sidebar.name }}</h1>
+            {% endif %}
+
+            {% if sidebar.tagline %}
+            <p class="print-tagline">{{ sidebar.tagline }}</p>
+            {% endif %}
+
+            <ul class="print-contact-list">
+              {% if sidebar.email %}
+              <li><i class="fas fa-envelope"></i><a href="mailto:{{ sidebar.email }}">{{ sidebar.email }}</a></li>
+              {% endif %}
+
+              {% if sidebar.phone %}
+              <li><i class="fas fa-phone"></i><a href="tel:{{ sidebar.phone }}">{{ sidebar.phone }}</a></li>
+              {% endif %}
+
+              {% if sidebar.citizenship %}
+              <li><i class="fas fa-passport"></i><span>{{ sidebar.citizenship }}</span></li>
+              {% endif %}
+
+              {% if sidebar.timezone %}
+              <li><i class="fas fa-clock"></i><span>{{ sidebar.timezone }}</span></li>
+              {% endif %}
+
+              {% if sidebar.telegram %}
+              <li><i class="fab fa-telegram"></i><a href="https://t.me/{{ sidebar.telegram }}" target="_blank">{{ sidebar.telegram }}</a></li>
+              {% endif %}
+
+              {% if sidebar.website %}
+              <li><i class="fas fa-globe-americas"></i><a href="http://{{ sidebar.website }}" target="_blank">{{ sidebar.website }}</a></li>
+              {% endif %}
+
+              {% if sidebar.linkedin %}
+              <li><i class="fab fa-linkedin"></i><a href="https://linkedin.com/in/{{ sidebar.linkedin }}" target="_blank">linkedin.com/in/{{ sidebar.linkedin }}</a></li>
+              {% endif %}
+
+              {% if sidebar.xing %}
+              <li><i class="fab fa-xing"></i><a href="https://www.xing.com/profile/{{ sidebar.xing }}" target="_blank">{{ sidebar.xing }}</a></li>
+              {% endif %}
+
+              {% if sidebar.github %}
+              <li><i class="fab fa-github"></i><a href="https://github.com/{{ sidebar.github }}" target="_blank">github.com/{{ sidebar.github }}</a></li>
+              {% endif %}
+
+              {% if sidebar.gitlab %}
+              <li><i class="fab fa-gitlab"></i><a href="https://gitlab.com/{{ sidebar.gitlab }}" target="_blank">gitlab.com/{{ sidebar.gitlab }}</a></li>
+              {% endif %}
+
+              {% if sidebar.bitbucket %}
+              <li><i class="fab fa-bitbucket"></i><a href="https://bitbucket.org/{{ sidebar.bitbucket }}" target="_blank">{{ sidebar.bitbucket }}</a></li>
+              {% endif %}
+
+              {% if sidebar.twitter %}
+              <li><i class="fab fa-twitter"></i><a href="https://twitter.com/{{ sidebar.twitter }}" target="_blank">@{{ sidebar.twitter }}</a></li>
+              {% endif %}
+
+              {% if sidebar.stack-overflow %}
+              <li><i class="fab fa-stack-overflow"></i><a href="https://stackoverflow.com/users/{{ sidebar.stack-overflow }}" target="_blank">{{ sidebar.stack-overflow }}</a></li>
+              {% endif %}
+
+              {% if sidebar.codewars %}
+              <li><i class="fas fa-code"></i><a href="https://www.codewars.com/users/{{ sidebar.codewars }}/completed_solutions" target="_blank">{{ sidebar.codewars }}</a></li>
+              {% endif %}
+
+              {% if sidebar.goodreads %}
+              <li><i class="fab fa-goodreads-g"></i><a href="https://www.goodreads.com/user/show/{{ sidebar.goodreads }}" target="_blank">{{ sidebar.goodreads }}</a></li>
+              {% endif %}
+
+              {% if sidebar.pdf %}
+              <li><i class="fas fa-file-pdf"></i><a href="{{ sidebar.pdf }}" target="_blank">Resume PDF</a></li>
+              {% endif %}
+            </ul>
+          </div>
+
+          {% if sidebar.avatar %}
+          <img class="print-avatar" src="{{ site.baseurl }}/assets/images/{{ sidebar.avatar }}" alt="{{ sidebar.name | default: 'profile picture' }}" />
+          {% endif %}
+        </div>
+
+        {% assign show_header_edu = false %}
+        {% if sidebar.education and education %}
+          {% assign show_header_edu = true %}
+        {% endif %}
+        {% if show_header_edu or sidebar.languages or sidebar.interests %}
+        <div class="print-header-meta">
+          {% if show_header_edu %}
+          <div class="print-meta-group">
+            <h2 class="print-meta-title">{{ education.title }}</h2>
+            {% for graduation in education.info %}
+            <div class="print-edu-item">
+              <div class="print-edu-row">
+                <span class="print-edu-degree">{{ graduation.degree }}</span>
+              </div>
+              <div class="print-edu-row">
+                <span class="print-edu-sub">{{ graduation.university }}</span>
+                {% if graduation.time %}
+                <span class="print-edu-time">· {{ graduation.time }}</span>
+                {% endif %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% if sidebar.languages %}
+          <div class="print-meta-group is-narrow">
+            <h2 class="print-meta-title">{{ sidebar.languages.title }}</h2>
+            <ul class="print-inline-list">
+              {% for language in sidebar.languages.info %}
+              <li>{{ language.idiom }} <span class="lang-desc">({{ language.level }})</span></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          {% if sidebar.interests %}
+          <div class="print-meta-group is-narrow">
+            <h2 class="print-meta-title">{{ sidebar.interests.title }}</h2>
+            <ul class="print-inline-list">
+              {% for interest in sidebar.interests.info %}
+                {% if interest.link %}
+                <li><a href="{{ interest.link }}">{{ interest.item }}</a></li>
+                {% else %}
+                <li>{{ interest.item }}</li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+      </header>
 
       <div class="main-wrapper">{{ content }}</div>
     </div>
